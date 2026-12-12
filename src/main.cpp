@@ -482,7 +482,7 @@ int main(int argc, char* argv[]) {
 
   sockaddr_in serv_addr = { .sin_family = AF_INET,
                            .sin_port = htons(53),
-                           .sin_addr = { htonl(INADDR_LOOPBACK) },
+                           .sin_addr = { htonl(INADDR_ANY) },
                          };
 
   if (bind(resolverSock, reinterpret_cast<struct sockaddr*>(&serv_addr), sizeof(serv_addr)) != 0) {
